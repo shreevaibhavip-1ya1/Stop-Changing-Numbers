@@ -1,0 +1,63 @@
+<!-- HTML -->
+<div class="container">
+    <h1 id="displayer">0</h1>
+    <h3 id="winlose">Press Stop!</h3>
+    <button onclick="stopstart()" id="btn">STOP</button>
+</div>
+
+<!-- CSS -->
+<style>
+    body {
+        text-align: center;
+        font-family: sans-serif;
+        background: magenta;
+        color: #fff;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    #displayer {
+        font-size: 5rem;
+        margin: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+</style>
+
+<!-- JavaScript -->
+<script>
+    let counter = 0;
+    let interval;
+    let displayer = document.getElementById('displayer');
+    let status = document.getElementById('winlose');
+    let isRunning = false;
+
+    function startCounting() {
+        interval = setInterval(() => {
+            counter++;
+            displayer.innerText = counter;
+        }, 50); // Speed of number change
+    }
+
+    function stopstart() {
+        if (isRunning) {
+            clearInterval(interval);
+            status.innerText = "Stopped at: " + counter;
+            isRunning = false;
+        } else {
+            counter = 0;
+            startCounting();
+            status.innerText = "Running...";
+            isRunning = true;
+        }
+    }
+    // Start automatically
+    startCounting();
+    isRunning = true;
+</script>
